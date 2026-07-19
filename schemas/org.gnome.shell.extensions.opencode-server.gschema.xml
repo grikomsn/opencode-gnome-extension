@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.opencode-server" path="/org/gnome/shell/extensions/opencode-server/">
+    <key name="hostname" type="s">
+      <default>'127.0.0.1'</default>
+      <summary>Server hostname</summary>
+    </key>
+    <key name="port" type="u">
+      <default>4096</default>
+      <summary>Server port</summary>
+    </key>
+    <key name="binary" type="s">
+      <default>''</default>
+      <summary>Path to the OpenCode executable</summary>
+      <description>An empty value searches common user and system binary locations.</description>
+    </key>
+    <key name="auth-enabled" type="b">
+      <default>false</default>
+      <summary>Require HTTP basic authentication</summary>
+    </key>
+    <key name="username" type="s">
+      <default>'opencode'</default>
+      <summary>HTTP basic authentication username</summary>
+    </key>
+    <key name="cors" type="as">
+      <default>[]</default>
+      <summary>Additional allowed CORS origins</summary>
+    </key>
+    <key name="log-level" type="s">
+      <choices>
+        <choice value="DEBUG"/>
+        <choice value="INFO"/>
+        <choice value="WARN"/>
+        <choice value="ERROR"/>
+      </choices>
+      <default>'INFO'</default>
+      <summary>Log level</summary>
+    </key>
+    <key name="pure" type="b">
+      <default>false</default>
+      <summary>Disable external plugins</summary>
+    </key>
+    <key name="mdns" type="b">
+      <default>false</default>
+      <summary>Enable mDNS discovery</summary>
+    </key>
+    <key name="mdns-domain" type="s">
+      <default>'opencode.local'</default>
+      <summary>mDNS domain name</summary>
+    </key>
+  </schema>
+</schemalist>

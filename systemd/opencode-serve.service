@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenCode headless server
+Documentation=https://opencode.ai/docs/server/
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/gnome-shell/extensions/opencode-server@griko.dev/opencode-serve-runner
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

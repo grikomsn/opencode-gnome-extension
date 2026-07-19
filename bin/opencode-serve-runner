@@ -1,0 +1,86 @@
+#!/usr/bin/python3
+"""Launch opencode serve using this extension's GSettings configuration."""
+
+import os
+import shutil
+import sys
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gio", "2.0")
+gi.require_version("Secret", "1")
+from gi.repository import Gio  # noqa: E402
+from gi.repository import Secret  # noqa: E402
+
+
+SCHEMA_ID = "org.gnome.shell.extensions.opencode-server"
+SECRET_SCHEMA = Secret.Schema.new(
+    "dev.griko.opencode-server",
+    Secret.SchemaFlags.NONE,
+    {"purpose": Secret.SchemaAttributeType.STRING},
+)
+SECRET_ATTRIBUTES = {"purpose": "http-basic-auth"}
+
+
+def fail(message: str) -> "NoReturn":
+    print(f"opencode-serve-runner: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def main() -> None:
+    extension_dir = Path(__file__).resolve().parent
+    if extension_dir.name == "bin":
+        extension_dir = extension_dir.parent
+    schema_dir = extension_dir / "schemas"
+    source = Gio.SettingsSchemaSource.new_from_directory(
+        str(schema_dir), Gio.SettingsSchemaSource.get_default(), False
+    )
+    schema = source.lookup(SCHEMA_ID, False)
+    if schema is None:
+        fail(f"settings schema {SCHEMA_ID} was not found in {schema_dir}")
+    settings = Gio.Settings.new_full(schema, None, None)
+
+    configured_binary = settings.get_string("binary").strip()
+    search_path = os.pathsep.join(
+        [
+            str(Path.home() / ".opencode" / "bin"),
+            str(Path.home() / ".local" / "bin"),
+            os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+        ]
+    )
+    environment = os.environ.copy()
+    environment["PATH"] = search_path
+    if settings.get_boolean("auth-enabled"):
+        password = Secret.password_lookup_sync(SECRET_SCHEMA, SECRET_ATTRIBUTES, None)
+        if not password:
+            fail("authentication is enabled but no password is stored in GNOME Keyring")
+        environment["OPENCODE_SERVER_USERNAME"] = settings.get_string("username") or "opencode"
+        environment["OPENCODE_SERVER_PASSWORD"] = password
+    binary = configured_binary or shutil.which("opencode", path=search_path)
+    if not binary:
+        fail("OpenCode executable not found; set its path in Server Settings")
+
+    args = [
+        binary,
+        "serve",
+        "--print-logs",
+        "--hostname",
+        settings.get_string("hostname"),
+        "--port",
+        str(settings.get_uint("port")),
+        "--log-level",
+        settings.get_string("log-level"),
+    ]
+    if settings.get_boolean("pure"):
+        args.append("--pure")
+    if settings.get_boolean("mdns"):
+        args.extend(["--mdns", "--mdns-domain", settings.get_string("mdns-domain")])
+    for origin in settings.get_strv("cors"):
+        args.extend(["--cors", origin])
+
+    os.execvpe(binary, args, environment)
+
+
+if __name__ == "__main__":
+    main()
