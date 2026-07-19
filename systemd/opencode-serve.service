@@ -5,7 +5,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 %h/.local/share/gnome-shell/extensions/opencode-server@griko.dev/opencode-serve-runner
+ExecStart=/usr/bin/python3 %h/.local/share/gnome-shell/extensions/opencode-server@nibras.co/opencode-serve-runner
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true

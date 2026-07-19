@@ -8,7 +8,7 @@ import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Ex
 
 const SERVICE = 'opencode-serve.service';
 const SECRET_SCHEMA = new Secret.Schema(
-    'dev.griko.opencode-server',
+    'co.nibras.opencode-server',
     Secret.SchemaFlags.NONE,
     {purpose: Secret.SchemaAttributeType.STRING}
 );

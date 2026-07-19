@@ -15,6 +15,20 @@ its network and runtime options in a native Adwaita preferences window.
   mode, and mDNS discovery
 - Logs available through the user journal
 
+## Screenshots
+
+### Quick Settings tile
+
+![OpenCode Server tile in GNOME Quick Settings](assets/screenshots/quick-settings-tile.png)
+
+### Server controls
+
+![Expanded OpenCode Server controls](assets/screenshots/quick-settings-menu.png)
+
+### Server settings
+
+![OpenCode Server preferences window](assets/screenshots/preferences.png)
+
 ## Requirements
 
 - GNOME Shell 48, 49, or 50
@@ -28,7 +42,7 @@ its network and runtime options in a native Adwaita preferences window.
 git clone https://github.com/grikomsn/opencode-gnome-extension.git
 cd opencode-gnome-extension
 make install
-gnome-extensions enable opencode-server@griko.dev
+gnome-extensions enable opencode-server@nibras.co
 ```
 
 Log out and back in if GNOME Shell does not discover a newly installed extension
