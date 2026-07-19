@@ -16,7 +16,7 @@ from gi.repository import Secret  # noqa: E402
 
 SCHEMA_ID = "org.gnome.shell.extensions.opencode-server"
 SECRET_SCHEMA = Secret.Schema.new(
-    "dev.griko.opencode-server",
+    "co.nibras.opencode-server",
     Secret.SchemaFlags.NONE,
     {"purpose": Secret.SchemaAttributeType.STRING},
 )

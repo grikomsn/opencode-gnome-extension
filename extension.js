@@ -42,6 +42,7 @@ class ServerToggle extends QuickSettings.QuickMenuToggle {
 
         this._extension = extensionObject;
         this._settings = extensionObject.getSettings();
+        this._destroyed = false;
         this._updating = false;
         this.menu.setHeader(
             'utilities-terminal-symbolic',
@@ -104,7 +105,11 @@ class ServerToggle extends QuickSettings.QuickMenuToggle {
     }
 
     refresh() {
+        if (this._destroyed)
+            return;
         runSystemctl(['show', SERVICE, '--property=ActiveState', '--value'], (ok, state) => {
+            if (this._destroyed)
+                return;
             const running = ok && state === 'active';
             this._updating = true;
             this.checked = running;
@@ -123,6 +128,7 @@ class ServerToggle extends QuickSettings.QuickMenuToggle {
     }
 
     destroy() {
+        this._destroyed = true;
         if (this._timerId) {
             GLib.source_remove(this._timerId);
             this._timerId = 0;

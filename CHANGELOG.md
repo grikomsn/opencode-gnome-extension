@@ -6,6 +6,15 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Changed the GNOME extension UUID from `opencode-server@griko.dev` to
+  `opencode-server@nibras.co`.
+
+### Added
+
+- Added screenshots of the Quick Settings tile, server controls, and preferences.
+
 ## [1.0.0] - 2026-07-20
 
 ### Added

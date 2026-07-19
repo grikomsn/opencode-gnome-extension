@@ -1,4 +1,4 @@
-UUID := opencode-server@griko.dev
+UUID := opencode-server@nibras.co
 EXTENSION_DIR := $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 SYSTEMD_DIR := $(HOME)/.config/systemd/user
 SOURCES := metadata.json extension.js prefs.js schemas bin
