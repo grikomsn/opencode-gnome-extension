@@ -51,6 +51,8 @@ def main() -> None:
     )
     environment = os.environ.copy()
     environment["PATH"] = search_path
+    if settings.get_boolean("experimental"):
+        environment["OPENCODE_EXPERIMENTAL"] = "1"
     if settings.get_boolean("auth-enabled"):
         password = Secret.password_lookup_sync(SECRET_SCHEMA, SECRET_ATTRIBUTES, None)
         if not password:

@@ -40,6 +40,11 @@
       <default>false</default>
       <summary>Disable external plugins</summary>
     </key>
+    <key name="experimental" type="b">
+      <default>false</default>
+      <summary>Enable experimental OpenCode features</summary>
+      <description>Sets OPENCODE_EXPERIMENTAL=1 for the server process.</description>
+    </key>
     <key name="mdns" type="b">
       <default>false</default>
       <summary>Enable mDNS discovery</summary>

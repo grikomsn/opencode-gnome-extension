@@ -5,5 +5,5 @@
   "shell-version": ["48", "49", "50"],
   "settings-schema": "org.gnome.shell.extensions.opencode-server",
   "url": "https://github.com/grikomsn/opencode-gnome-extension",
-  "version": 2
+  "version": 3
 }

@@ -12,7 +12,7 @@ its network and runtime options in a native Adwaita preferences window.
 - Persists independently of GNOME Shell through a systemd user service
 - Optional automatic startup at login
 - Configurable hostname, port, OpenCode binary, CORS origins, log level, pure
-  mode, and mDNS discovery
+  mode, experimental features, and mDNS discovery
 - Logs available through the user journal
 
 ## Screenshots

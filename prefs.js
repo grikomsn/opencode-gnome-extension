@@ -138,6 +138,13 @@ export default class OpenCodeServerPreferences extends ExtensionPreferences {
         settings.bind('pure', pureRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         runtime.add(pureRow);
 
+        const experimentalRow = new Adw.SwitchRow({
+            title: _('Experimental features'),
+            subtitle: _('Set OPENCODE_EXPERIMENTAL=1 for the server'),
+        });
+        settings.bind('experimental', experimentalRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        runtime.add(experimentalRow);
+
         const logs = ['DEBUG', 'INFO', 'WARN', 'ERROR'];
         const logModel = Gtk.StringList.new(logs);
         const logRow = new Adw.ComboRow({
