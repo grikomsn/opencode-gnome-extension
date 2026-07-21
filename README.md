@@ -7,6 +7,7 @@ its network and runtime options in a native Adwaita preferences window.
 ## Features
 
 - One-click start and stop from GNOME Quick Settings
+- One-click OpenCode update followed by a server restart
 - One-click access to OpenCode's web interface
 - Visible status and configured endpoint
 - Persists independently of GNOME Shell through a systemd user service

@@ -30,6 +30,27 @@ function runSystemctl(args, callback) {
     }
 }
 
+function runCommand(args, callback) {
+    try {
+        const process = Gio.Subprocess.new(
+            args,
+            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
+        );
+        process.communicate_utf8_async(null, null, (source, result) => {
+            try {
+                const [, stdout, stderr] = source.communicate_utf8_finish(result);
+                callback?.(source.get_successful(), stdout.trim(), stderr.trim());
+            } catch (error) {
+                console.error(`OpenCode Server: command failed: ${error.message}`);
+                callback?.(false, '', error.message);
+            }
+        });
+    } catch (error) {
+        console.error(`OpenCode Server: could not launch command: ${error.message}`);
+        callback?.(false, '', error.message);
+    }
+}
+
 const ServerToggle = GObject.registerClass(
 class ServerToggle extends QuickSettings.QuickMenuToggle {
     constructor(extensionObject) {
@@ -70,6 +91,22 @@ class ServerToggle extends QuickSettings.QuickMenuToggle {
             runSystemctl(['restart', SERVICE], () => this.refresh());
         });
         restartItem.visible = Main.sessionMode.allowSettings;
+
+        this._upgradeItem = this.menu.addAction(_('Update and restart server'), () => {
+            this._upgradeItem.setSensitive(false);
+            this.subtitle = _('Updating…');
+            runCommand([
+                '/usr/bin/python3',
+                GLib.build_filenamev([extensionObject.path, 'opencode-upgrade-runner']),
+            ], (ok, stdout, stderr) => {
+                if (!ok)
+                    console.error(`OpenCode Server: update failed: ${stderr || stdout}`);
+                if (!this._destroyed)
+                    this._upgradeItem.setSensitive(true);
+                this.refresh();
+            });
+        });
+        this._upgradeItem.visible = Main.sessionMode.allowSettings;
 
         const settingsItem = this.menu.addAction(_('Server Settings'), () => {
             extensionObject.openPreferences();
@@ -138,6 +175,7 @@ class ServerToggle extends QuickSettings.QuickMenuToggle {
         if (this._toggleId)
             this.disconnect(this._toggleId);
         this._settings = null;
+        this._upgradeItem = null;
         this._extension = null;
         super.destroy();
     }

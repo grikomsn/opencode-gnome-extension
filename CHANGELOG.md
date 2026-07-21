@@ -6,6 +6,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-07-21
+
+### Added
+
+- Added an Update and restart server action to the Quick Settings menu. It
+  upgrades the configured OpenCode executable and restarts the user service
+  after a successful update.
+
 ## [1.1.0] - 2026-07-20
 
 ### Changed
@@ -30,6 +38,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Optional HTTP basic authentication backed by GNOME Keyring.
 - Source installer and GNOME extension bundle targets.
 
-[Unreleased]: https://github.com/grikomsn/opencode-gnome-extension/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/grikomsn/opencode-gnome-extension/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/grikomsn/opencode-gnome-extension/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/grikomsn/opencode-gnome-extension/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/grikomsn/opencode-gnome-extension/releases/tag/v1.0.0

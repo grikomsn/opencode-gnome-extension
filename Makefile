@@ -11,11 +11,12 @@ schemas:
 	glib-compile-schemas schemas
 
 check: schemas
-	python3 -m py_compile bin/opencode-serve-runner
+	python3 -m py_compile bin/opencode-serve-runner bin/opencode-upgrade-runner
 	python3 -m json.tool metadata.json >/dev/null
 	install -d dist
 	gnome-extensions pack --force --out-dir=dist \
 		--extra-source=bin/opencode-serve-runner \
+		--extra-source=bin/opencode-upgrade-runner \
 		--extra-source=systemd/opencode-serve.service .
 
 install: schemas
@@ -24,6 +25,7 @@ install: schemas
 	install -m 0644 systemd/opencode-serve.service "$(EXTENSION_DIR)/"
 	install -m 0644 schemas/org.gnome.shell.extensions.opencode-server.gschema.xml schemas/gschemas.compiled "$(EXTENSION_DIR)/schemas/"
 	install -m 0755 bin/opencode-serve-runner "$(EXTENSION_DIR)/"
+	install -m 0755 bin/opencode-upgrade-runner "$(EXTENSION_DIR)/"
 	install -m 0644 systemd/opencode-serve.service "$(SYSTEMD_DIR)/"
 	systemctl --user daemon-reload
 	@echo "Installed $(UUID). Enable it with: gnome-extensions enable $(UUID)"
@@ -39,6 +41,7 @@ pack: schemas
 	install -d dist
 	gnome-extensions pack --force --out-dir=dist \
 		--extra-source=bin/opencode-serve-runner \
+		--extra-source=bin/opencode-upgrade-runner \
 		--extra-source=systemd/opencode-serve.service .
 
 clean:

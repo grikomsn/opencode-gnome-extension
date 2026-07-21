@@ -1,0 +1,65 @@
+#!/usr/bin/python3
+"""Upgrade the configured OpenCode executable and restart its user service."""
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio  # noqa: E402
+
+
+SCHEMA_ID = "org.gnome.shell.extensions.opencode-server"
+SERVICE = "opencode-serve.service"
+
+
+def fail(message: str) -> "NoReturn":
+    print(f"opencode-upgrade-runner: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def main() -> None:
+    extension_dir = Path(__file__).resolve().parent
+    if extension_dir.name == "bin":
+        extension_dir = extension_dir.parent
+    schema_dir = extension_dir / "schemas"
+    source = Gio.SettingsSchemaSource.new_from_directory(
+        str(schema_dir), Gio.SettingsSchemaSource.get_default(), False
+    )
+    schema = source.lookup(SCHEMA_ID, False)
+    if schema is None:
+        fail(f"settings schema {SCHEMA_ID} was not found in {schema_dir}")
+    settings = Gio.Settings.new_full(schema, None, None)
+
+    search_path = os.pathsep.join(
+        [
+            str(Path.home() / ".opencode" / "bin"),
+            str(Path.home() / ".local" / "bin"),
+            os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+        ]
+    )
+    binary = settings.get_string("binary").strip() or shutil.which(
+        "opencode", path=search_path
+    )
+    if not binary:
+        fail("OpenCode executable not found; set its path in Server Settings")
+
+    environment = os.environ.copy()
+    environment["PATH"] = search_path
+    try:
+        subprocess.run([binary, "upgrade"], env=environment, check=True)
+        subprocess.run(
+            ["systemctl", "--user", "restart", SERVICE],
+            env=environment,
+            check=True,
+        )
+    except subprocess.CalledProcessError as error:
+        fail(f"{error.cmd[0]} exited with status {error.returncode}")
+
+
+if __name__ == "__main__":
+    main()
